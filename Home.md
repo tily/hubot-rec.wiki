@@ -17,3 +17,20 @@ Welcome to the hubot-rec wiki!
   * メンテナンス時
 * 0.0.0 をできれば yank したい
   * memo.md とかはいってしまってるので
+* uploadRec
+<pre>
+uploadRec = (rec, msg)->
+  # TODO: make pluggable
+  markdown = ejs.render tmpl, rec: rec, moment: moment
+  console.log markdown
+  data = JSON.stringify
+    description: rec.title
+    public: true
+    files:
+      "chat.md":
+        content: markdown
+  msg.robot.http("https://api.github.com/gists")
+    .post(data) (err, res, body) ->
+      json = JSON.parse(body)
+      msg.send "uploaded to: " + json['html_url']
+</pre>
